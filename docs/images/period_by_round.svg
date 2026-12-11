@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica,Arial,sans-serif">
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="16" y="24" font-size="16" font-weight="600" fill="#1f2328">Achieved clock period per optimization round (ns, lower is better)</text>
+<text x="16" y="42" font-size="12" fill="#57606a">Worst-case corner (max_ss, 100 °C, 1.60 V). Period = target + max(0, −WNS).</text>
+<line x1="44" x2="744" y1="213.2" y2="213.2" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="217.2" font-size="11" fill="#57606a" text-anchor="end">47</text>
+<line x1="44" x2="744" y1="187.7" y2="187.7" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="191.7" font-size="11" fill="#57606a" text-anchor="end">48</text>
+<line x1="44" x2="744" y1="162.2" y2="162.2" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="166.2" font-size="11" fill="#57606a" text-anchor="end">49</text>
+<line x1="44" x2="744" y1="136.6" y2="136.6" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="140.6" font-size="11" fill="#57606a" text-anchor="end">50</text>
+<line x1="44" x2="744" y1="111.1" y2="111.1" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="115.1" font-size="11" fill="#57606a" text-anchor="end">51</text>
+<line x1="44" x2="744" y1="85.5" y2="85.5" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="89.5" font-size="11" fill="#57606a" text-anchor="end">52</text>
+<line x1="44" x2="744" y1="60.0" y2="60.0" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="64.0" font-size="11" fill="#57606a" text-anchor="end">53</text>
+<path d="M88.0,77.6 L190.0,94.0 L292.0,97.0 L394.0,133.3 L496.0,132.0 L598.0,187.7 L700.0,213.2" fill="none" stroke="#2f6fb3" stroke-width="2"/>
+<circle cx="88.0" cy="77.6" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="88.0" y="65.6" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">52.31</text>
+<text x="88.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">Baseline</text>
+<text x="88.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">course</text>
+<text x="88.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">config</text>
+<circle cx="190.0" cy="94.0" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="190.0" y="82.0" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">51.67</text>
+<text x="190.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R1</text>
+<text x="190.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">post-GRT</text>
+<text x="190.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">resize</text>
+<circle cx="292.0" cy="97.0" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="292.0" y="85.0" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">51.55</text>
+<text x="292.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R2</text>
+<text x="292.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">larger</text>
+<text x="292.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">margins</text>
+<circle cx="394.0" cy="133.3" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="394.0" y="121.3" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">50.13</text>
+<text x="394.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R3</text>
+<text x="394.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">exclude delay</text>
+<text x="394.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">cells</text>
+<circle cx="496.0" cy="132.0" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="496.0" y="120.0" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">50.18</text>
+<text x="496.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R4</text>
+<text x="496.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">48 ns</text>
+<text x="496.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">target only</text>
+<circle cx="598.0" cy="187.7" r="4.5" fill="#2f6fb3" stroke="#fff" stroke-width="2"/>
+<text x="598.0" y="175.7" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">48.00</text>
+<text x="598.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R5</text>
+<text x="598.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">timing-driven</text>
+<text x="598.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">placement</text>
+<circle cx="700.0" cy="213.2" r="6" fill="#1a4f8a" stroke="#fff" stroke-width="2"/>
+<text x="700.0" y="201.2" font-size="12" font-weight="700" fill="#1f2328" text-anchor="middle">47.00</text>
+<text x="700.0" y="248" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">R6</text>
+<text x="700.0" y="266" font-size="11" fill="#57606a" text-anchor="middle">47 ns</text>
+<text x="700.0" y="280" font-size="11" fill="#57606a" text-anchor="middle">target</text>
+</svg>

@@ -1,0 +1,76 @@
+meta:
+  flow: VHDLClassic
+DESIGN_NAME: microwatt_top
+VHDL_FILES:
+  - dir::microwatt_src/decode_types.vhdl
+  - dir::microwatt_src/common.vhdl
+  - dir::microwatt_src/wishbone_types.vhdl
+  - dir::microwatt_src/fetch1.vhdl
+  - dir::microwatt_src/utils.vhdl
+  - dir::microwatt_src/plrufn.vhdl
+  - dir::microwatt_src/cache_ram.vhdl
+  - dir::microwatt_src/icache.vhdl
+  - dir::microwatt_src/predecode.vhdl
+  - dir::microwatt_src/decode1.vhdl
+  - dir::microwatt_src/helpers.vhdl
+  - dir::microwatt_src/insn_helpers.vhdl
+  - dir::microwatt_src/control.vhdl
+  - dir::microwatt_src/decode2.vhdl
+  - dir::microwatt_src/register_file.vhdl
+  - dir::microwatt_src/cr_file.vhdl
+  - dir::microwatt_src/crhelpers.vhdl
+  - dir::microwatt_src/ppc_fx_insns.vhdl
+  - dir::microwatt_src/rotator.vhdl
+  - dir::microwatt_src/logical.vhdl
+  - dir::microwatt_src/countbits.vhdl
+  - dir::microwatt_src/multiply.vhdl
+  - dir::microwatt_src/multiply-32s.vhdl
+  - dir::microwatt_src/divider.vhdl
+  - dir::microwatt_src/nonrandom.vhdl
+  - dir::microwatt_src/execute1.vhdl
+  - dir::microwatt_src/loadstore1.vhdl
+  - dir::microwatt_src/mmu.vhdl
+  - dir::microwatt_src/dcache.vhdl
+  - dir::microwatt_src/writeback.vhdl
+  - dir::microwatt_src/core_debug.vhdl
+  - dir::microwatt_src/core.vhdl
+  - dir::microwatt_src/fpu.vhdl
+  - dir::microwatt_src/pmu.vhdl
+  - dir::microwatt_src/bitsort.vhdl
+  - dir::microwatt_src/microwatt_top.vhdl
+GHDL_ARGUMENTS:
+  - "--std=08"
+CLOCK_PORT: clk
+CLOCK_PERIOD: 47          # <- YOUR TARGET in ns (50 = 20 MHz). Changeable per run.
+PDN_MULTILAYER: false     # your core becomes a macro later - it may NOT own met5
+RT_MAX_LAYER: met4        # same reason - do not change
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 2900, 3600]   # <- WIDTH stays 2900. Set HEIGHT from your worksheet.
+
+# Antenna rerun (post-Lab-10, 2026-11-12): more DRT repair iterations + margin
+DRT_ANTENNA_REPAIR_ITERS: 10
+DRT_ANTENNA_REPAIR_MARGIN: 20
+
+# Direction 1 (2026-11-15): setup repair after global routing
+RUN_POST_GRT_RESIZER_TIMING: true
+# Round 2 (2026-11-15): over-fix setup to absorb GRT->RCX delay growth, more hold margin
+GRT_RESIZER_SETUP_SLACK_MARGIN: 2.0
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.15
+
+# Round 3 (2026-11-17): repair_design used delay cells (clkdlybuf4s25_1) for all ~48k fanout buffers -> forbid them
+EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s25_1
+  - sky130_fd_sc_hd__clkdlybuf4s25_2
+  - sky130_fd_sc_hd__clkdlybuf4s50_1
+  - sky130_fd_sc_hd__clkdlybuf4s50_2
+
+# Round 4 (2026-11-18): tighter target - achieved period = CLOCK_PERIOD + max(0,-WNS), so 50 can never be beaten
+
+# Round 5 (2026-11-19): timing-driven global placement, resumed from step 21 (all earlier rounds reused the step-22 placement)
+PL_TIMING_DRIVEN: true
+# 2026-11-20: grt hit GRT-0183 heap underflow (clknet_leaf_4334_clk) during antenna repair - same fix as R4 H3400
+GRT_ANTENNA_REPAIR_MARGIN: 15
+# 2026-11-20: margin 15 hit GRT-0183 again (core_0.mmu_0.tlb) -> skip GRT-stage antenna repair; DRT loop (10 iters) does it instead
+RUN_ANTENNA_REPAIR: false
+
+# Round 6 (2026-11-21): PTD H3600 met 48 ns with +1.22 ns max_ss slack -> tighten to 47 (timing-driven placement reacts to the target)

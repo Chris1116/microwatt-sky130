@@ -1,0 +1,8 @@
+I16_D32 data_0768B wall=24s :: core_tb_bench.vhdl:119:29:@162185ns:(report note): BENCHMARK PASS checksum=273600 cycles=16208 insn_bus_reqs=16 data_bus_reads=96 data_bus_writes=96
+I16_D32 data_1536B wall=46s :: core_tb_bench.vhdl:119:29:@321785ns:(report note): BENCHMARK PASS checksum=1100160 cycles=32168 insn_bus_reqs=16 data_bus_reads=192 data_bus_writes=192
+I16_D32 data_3584B wall=56s :: core_tb_bench.vhdl:119:29:@396525ns:(report note): BENCHMARK PASS checksum=3003840 cycles=39642 insn_bus_reqs=16 data_bus_reads=3904 data_bus_writes=448
+I16_D32 insn_0768B wall=11s :: core_tb_bench.vhdl:119:29:@73935ns:(report note): BENCHMARK PASS checksum=7200 cycles=7383 insn_bus_reqs=96 data_bus_reads=0 data_bus_writes=0
+I16_D32 insn_1536B wall=21s :: core_tb_bench.vhdl:119:29:@175375ns:(report note): BENCHMARK PASS checksum=14800 cycles=17527 insn_bus_reqs=5192 data_bus_reads=0 data_bus_writes=0
+I16_D32 insn_3072B wall=22s :: core_tb_bench.vhdl:119:29:@189825ns:(report note): BENCHMARK PASS checksum=15000 cycles=18972 insn_bus_reqs=7680 data_bus_reads=0 data_bus_writes=0
+I16_D32 sort_0768B wall=90s :: core_tb_bench.vhdl:119:29:@575855ns:(report note): BENCHMARK PASS checksum=2096752 cycles=57575 insn_bus_reqs=24 data_bus_reads=96 data_bus_writes=9216
+I16_D32 sort_1536B wall=353s :: core_tb_bench.vhdl:119:29:@2257295ns:(report note): BENCHMARK PASS checksum=16644320 cycles=225719 insn_bus_reqs=24 data_bus_reads=192 data_bus_writes=36864

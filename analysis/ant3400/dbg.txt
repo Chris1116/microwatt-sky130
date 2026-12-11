@@ -1,0 +1,9 @@
+srun: job 765976 queued and waiting for resources
+srun: job 765976 has been allocated resources
++ source <course-scratch>/kit/env.sh
++ cd ~/ecen689ASIC/explore/ant3400
++ R=<runs>/explore_runs/RUN_PGRT4_H3400
++ ODB=<runs>/explore_runs/RUN_PGRT4_H3400/final/odb/microwatt_top.odb
++ NETS=net15511
++ nice singularity exec <course-scratch>/kit/images/openlane.sif openroad -no_splash -exit net.tcl
+srun: error: n06-apollo: task 0: Exited with exit code 255

@@ -1,0 +1,18 @@
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+=== NET net15511  sigtype=SIGNAL iterms=14
+  ITERM ANTENNA_24154/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1361.6,2690.08)
+  ITERM ANTENNA_24153/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1353.32,2687.36)
+  ITERM ANTENNA_24152/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1360.68,2690.08)
+  ITERM ANTENNA_24151/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1359.76,2690.08)
+  ITERM ANTENNA_24149/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1358.84,2690.08)
+  ITERM ANTENNA_24147/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1357.92,2690.08)
+  ITERM ANTENNA_24140/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1354.24,2695.52)
+  ITERM ANTENNA_24103/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1357.0,2690.08)
+  ITERM ANTENNA_23814/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1355.16,2695.52)
+  ITERM ANTENNA_20247/DIODE master=sky130_fd_sc_hd__diode_2 io=INPUT loc=(1356.08,2690.08)
+  ITERM wire15510/A master=sky130_fd_sc_hd__clkbuf_4 io=INPUT loc=(1264.08,2703.68)
+  ITERM _455676_/B master=sky130_fd_sc_hd__and3_2 io=INPUT loc=(1104.92,2673.76)
+  ITERM _454603_/B master=sky130_fd_sc_hd__and3_2 io=INPUT loc=(1342.28,2692.8)
+  ITERM wire15511/X master=sky130_fd_sc_hd__clkbuf_4 io=OUTPUT loc=(1413.58,2695.52)
+Error: net.tcl, 17 Invalid method. Must be one of: configure cget -acquire -disown -delete getBlock getNet append getTermJid getShape getSegment getPrevVia getNextVia getViaBoxes isGlobalWire getBBox getLength length count getCoord getProperty setProperty getData getOpcode attach detach

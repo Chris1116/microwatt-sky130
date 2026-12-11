@@ -1,0 +1,8 @@
+data_0768B   data  code=  104 B  expected=     273600  D working set 768 B (fits D16 and D32)
+data_1536B   data  code=  104 B  expected=    1100160  D working set 1.5 KB (fits D32 only)
+data_3584B   data  code=  104 B  expected=    3003840  D working set 3.5 KB (fits neither)
+insn_0768B   insn  code=  752 B  expected=       7200  loop body ~720 B (fits I16 and I32)
+insn_1536B   insn  code= 1512 B  expected=      14800  loop body ~1.5 KB (fits I32 only)
+insn_3072B   insn  code= 3032 B  expected=      15000  loop body ~3 KB (fits neither)
+sort_0768B   mixed code=  152 B  expected=    2096752  bubble sort 96 dwords = 768 B data
+sort_1536B   mixed code=  152 B  expected=   16644320  bubble sort 192 dwords = 1.5 KB data

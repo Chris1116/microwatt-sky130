@@ -1,0 +1,64 @@
+# ECEN 689 chip assembly config — certified structure. You edit ONLY the four
+# lines marked <-- using YOUR core height H from Lab 10 (macro_kit/metrics.json
+# design__die__bbox "0.0 0.0 <width> <H>" — H is the LAST number, e.g. 3800).
+#
+#   WORKSHEET (integer microns, round UP to 10):
+#     core location: (130, 130)               [fixed]
+#     SRAM row y0  = 130 + H + 160            = H + 290
+#     DIE height   = H + 290 + 307 + 80       = H + 677  -> round up to 10
+#     met5 keepout top = 130 + H + 10         = H + 140
+#     DIE width    = 3160                      [fixed; frame short edge is 3166.63]
+#   Legality check you MUST do: DIE height <= 4766. (It will be, for any H <= 4050.)
+DESIGN_NAME: chip_top
+VERILOG_FILES:
+  - dir::src/chip_top.v
+  - dir::src/CF_SRAM_1024x32_wb_wrapper.v
+  - dir::src/ram_controller_wb.v
+  - dir::src/CF_SRAM_1024x32_bb.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 47                      # match what your core was signed off at
+VERILOG_POWER_DEFINE: "COURSE_NO_PG_PINS"
+IGNORE_DISCONNECTED_MODULES:
+  - CF_SRAM_1024x32
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 3160, 4280]          # <-- height = your H + 677 (worksheet)
+MACROS:
+  microwatt_top:
+    gds: [dir::macros/microwatt_top.gds]
+    lef: [dir::macros/microwatt_top.lef]
+    nl:  [dir::macros/microwatt_top.nl.v]
+    lib:   # per-corner timing - without these, chip CTS can't see your core's clock tree (deadly hold violations)
+      "nom_tt_025C_1v80": [dir::macros/corelib/nom_tt_025C_1v80/microwatt_top__nom_tt_025C_1v80.lib]
+      "nom_ss_100C_1v60": [dir::macros/corelib/nom_ss_100C_1v60/microwatt_top__nom_ss_100C_1v60.lib]
+      "nom_ff_n40C_1v95": [dir::macros/corelib/nom_ff_n40C_1v95/microwatt_top__nom_ff_n40C_1v95.lib]
+      "min_tt_025C_1v80": [dir::macros/corelib/min_tt_025C_1v80/microwatt_top__min_tt_025C_1v80.lib]
+      "min_ss_100C_1v60": [dir::macros/corelib/min_ss_100C_1v60/microwatt_top__min_ss_100C_1v60.lib]
+      "min_ff_n40C_1v95": [dir::macros/corelib/min_ff_n40C_1v95/microwatt_top__min_ff_n40C_1v95.lib]
+      "max_tt_025C_1v80": [dir::macros/corelib/max_tt_025C_1v80/microwatt_top__max_tt_025C_1v80.lib]
+      "max_ss_100C_1v60": [dir::macros/corelib/max_ss_100C_1v60/microwatt_top__max_ss_100C_1v60.lib]
+      "max_ff_n40C_1v95": [dir::macros/corelib/max_ff_n40C_1v95/microwatt_top__max_ff_n40C_1v95.lib]
+    instances:
+      u_core: { location: [130, 130], orientation: N }
+  CF_SRAM_1024x32:
+    gds: [dir::macros/CF_SRAM_1024x32.gds]
+    lef: [dir::macros/CF_SRAM_1024x32.lef]
+    lib:
+      "*": [dir::macros/CF_SRAM_1024x32_tt_180V_25C.lib]
+    instances:
+      # SRAMs MUST sit on the same side as your core's Wishbone data pins
+      # (check your pin edge - worksheet step in the manual). Right-edge pins
+      # (the common case) -> place SRAMs top-right as below:
+      u_sram_lo.i_sram: { location: [2050, 3890], orientation: N }   # <-- y = your H + 290
+      u_sram_hi.i_sram: { location: [2600, 3890], orientation: N }  # <-- same y
+PDN_MACRO_CONNECTIONS:
+  - "u_core VPWR VGND VPWR VGND"
+# --- routing relief over the core macro (met1-met4 are blocked by it; met5 is
+# --- shared with the PDN). Validated by course staff - do NOT remove:
+GRT_ADJUSTMENT: 0.1
+PDN_HPITCH: 307
+GRT_ALLOW_CONGESTION: true            # GRT gcell model is pessimistic here; detailed routing is the authority
+ROUTING_OBSTRUCTIONS:
+  - [met5, 120, 120, 3040, 3740]      # <-- last number = your H + 140 (no signal met5 over the core)
+
+# RUN_CHIP_PTD_H3600 ran out of the default 3 DRT antenna iterations (1 net left) -> allow 10
+DRT_ANTENNA_REPAIR_ITERS: 10

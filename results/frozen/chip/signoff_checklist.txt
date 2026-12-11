@@ -1,0 +1,54 @@
+================= ECEN 689 Lab 12 — freeze checklist =================
+Team: 4
+FROZEN CHIP RUN (paste lab12/FROZEN_RUN.txt content):
+<runs>/chip_runs/RUN_CHIP_PTD47_H3600
+
+Seven commands, seven REAL outputs:
+1 error.log:
+Error while reading cell "CF_SRAM_1024x32_macro" (byte position 44100): Unknown layer/datatype in boundary, layer=67 type=10
+
+Error while reading cell "CF_SRAM_1024x32_macro" (byte position 44164): Unknown layer/datatype in boundary, layer=68 type=10
+
+Error while reading cell "CF_SRAM_1024x32_macro" (byte position 44228): Unknown layer/datatype in boundary, layer=69 type=10
+
+245 Magic DRC errors found. - deferred
+4 Magic Illegal Overlap errors found. - deferred
+
+2 KLayout DRC ("klayout__drc_error__count" line from final/metrics.json):
+    "klayout__drc_error__count": 0,
+
+3 Magic DRC COUNT (+ one-line artifact note):
+[INFO] COUNT: 245
+Note: Magic counts errors inside the CF_SRAM_1024x32 hard macro GDS (its layers 67/68/69 datatype 10 are unknown to Magic, see error.log); KLayout, the signoff DRC, reports 0 on the same GDS.
+
+4 LVS line:
+Circuits match uniquely.
+
+5 timing table (whole summary.rpt, all 9 corners):
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                      ┃ Hold     ┃ Reg to   ┃          ┃          ┃ of which  ┃ Setup    ┃           ┃          ┃           ┃ of which ┃           ┃          ┃
+┃                      ┃ Worst    ┃ Reg      ┃          ┃ Hold Vio ┃ reg to    ┃ Worst    ┃ Reg to    ┃ Setup    ┃ Setup Vio ┃ reg to   ┃ Max Cap   ┃ Max Slew ┃
+┃ Corner/Group         ┃ Slack    ┃ Paths    ┃ Hold TNS ┃ Count    ┃ reg       ┃ Slack    ┃ Reg Paths ┃ TNS      ┃ Count     ┃ reg      ┃ Violatio… ┃ Violati… ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│ Overall              │ -0.6919  │ 0.1530   │ -0.9559  │ 2        │ 0         │ 18.1788  │ 24.9731   │ 0.0000   │ 0         │ 0        │ 214       │ 498      │
+│ nom_tt_025C_1v80     │ 0.9553   │ 0.9553   │ 0.0000   │ 0        │ 0         │ 27.0997  │ 35.7582   │ 0.0000   │ 0         │ 0        │ 179       │ 239      │
+│ nom_ss_100C_1v60     │ 0.1069   │ 2.0369   │ 0.0000   │ 0        │ 0         │ 19.2772  │ 25.9646   │ 0.0000   │ 0         │ 0        │ 181       │ 432      │
+│ nom_ff_n40C_1v95     │ 0.4737   │ 0.4737   │ 0.0000   │ 0        │ 0         │ 30.3528  │ 39.5256   │ 0.0000   │ 0         │ 0        │ 177       │ 63       │
+│ min_tt_025C_1v80     │ 1.3455   │ 1.3455   │ 0.0000   │ 0        │ 0         │ 27.7421  │ 36.2406   │ 0.0000   │ 0         │ 0        │ 156       │ 218      │
+│ min_ss_100C_1v60     │ 0.8976   │ 2.3615   │ 0.0000   │ 0        │ 0         │ 20.3571  │ 26.8437   │ 0.0000   │ 0         │ 0        │ 157       │ 360      │
+│ min_ff_n40C_1v95     │ 0.7307   │ 0.7307   │ 0.0000   │ 0        │ 0         │ 30.7966  │ 39.8543   │ 0.0000   │ 0         │ 0        │ 156       │ 53       │
+│ max_tt_025C_1v80     │ 0.5139   │ 0.5139   │ 0.0000   │ 0        │ 0         │ 26.4216  │ 35.2153   │ 0.0000   │ 0         │ 0        │ 205       │ 297      │
+│ max_ss_100C_1v60     │ -0.6919  │ 1.7633   │ -0.9559  │ 2        │ 0         │ 18.1788  │ 24.9731   │ 0.0000   │ 0         │ 0        │ 214       │ 498      │
+│ max_ff_n40C_1v95     │ 0.1530   │ 0.1530   │ 0.0000   │ 0        │ 0         │ 29.8750  │ 39.1488   │ 0.0000   │ 0         │ 0        │ 205       │ 125      │
+└──────────────────────┴──────────┴──────────┴──────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┘
+Hold note: "of which reg to reg" = 0 on every corner. Hold violations that remain all start at chip input ports
+(Lab 11 D5 case, not a gate failure): max_ss_100C_1v60 rst -0.691870; max_ss_100C_1v60 ext_irq -0.264015; 
+
+6 ls -lh of final/gds/chip_top.gds:
+-rw-r--r--. 1 <user> ecen-689-group4 918M Nov 23 06:03 <runs>/chip_runs/RUN_CHIP_PTD47_H3600/final/gds/chip_top.gds
+
+7 md5sum of final/gds/chip_top.gds:
+2f053a64e7f5df4c8de56aa9c533e910  <runs>/chip_runs/RUN_CHIP_PTD47_H3600/final/gds/chip_top.gds
+
+FRAME CHECK: die W x H from metrics = 3160.0 x 4280.0  inside 3166.63 x 4766.63? YES required -> YES
+=======================================================================

@@ -1,0 +1,84 @@
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
++ define_corners max_ss_100C_1v60
+Reading timing models for corner max_ss_100C_1v60…
+Reading cell library for the 'max_ss_100C_1v60' corner at '<course-scratch>/kit/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading cell library for the 'max_ss_100C_1v60' corner at '~/ecen689ASIC/proj_r3_h3600/chip/macros/corelib/max_ss_100C_1v60/microwatt_top__max_ss_100C_1v60.lib'…
+Reading cell library for the 'max_ss_100C_1v60' corner at '~/ecen689ASIC/proj_r3_h3600/chip/macros/CF_SRAM_1024x32_tt_180V_25C.lib'…
+Warning: ~/ecen689ASIC/proj_r3_h3600/chip/macros/CF_SRAM_1024x32_tt_180V_25C.lib line 62, default_fanout_load is 0.0.
+Reading top-level netlist at '~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/52-openroad-fillinsertion/chip_top.nl.v'…
+Linking design 'chip_top' from netlist…
+Warning: ~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/52-openroad-fillinsertion/chip_top.nl.v line 2398, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_27.
+Warning: ~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/52-openroad-fillinsertion/chip_top.nl.v line 4202, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_1001_243.
+Warning: ~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/52-openroad-fillinsertion/chip_top.nl.v line 691506, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_6276.
+Reading design constraints file at '~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/52-openroad-fillinsertion/chip_top.sdc'…
+Reading top-level design parasitics for the 'max_ss_100C_1v60' corner at '~/ecen689ASIC/proj_r3_h3600/chip/runs/RUN_CHIP_R3_H3600/54-openroad-rcx/max/chip_top.max.spef'…
+=== r3
+Startpoint: rst (input port clocked by clk)
+Endpoint: u_core (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                             10.0000   10.0000 v input external delay
+     1    0.0104    0.0488    0.0309   10.0309 v rst (in)
+     1    0.0228    0.0497    0.2059   10.2368 v input2/X (sky130_fd_sc_hd__buf_12)
+     2    0.2367    0.2046    0.3028   10.5396 v wire253/X (sky130_fd_sc_hd__buf_12)
+                    0.2443    0.0649   10.6045 v u_core/rst (microwatt_top)
+                                       10.6045   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     4    0.2775    1.9671    1.4899    1.4899 ^ clk (in)
+     2    0.1515    0.2780    0.9901    2.4800 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+     1    0.0930    0.2613    0.5129    2.9929 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+     1    0.6259    1.5756    0.9085    3.9014 ^ clkbuf_1_0_1_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    2.0221    0.7096    4.6110 ^ u_core/clk (microwatt_top)
+                              0.2500    4.8610   clock uncertainty
+                              0.0000    4.8610   clock reconvergence pessimism
+                              6.8229   11.6839   library hold time
+                                       11.6839   data required time
+-------------------------------------------------------------------------------------
+                                       11.6839   data required time
+                                      -10.6045   data arrival time
+-------------------------------------------------------------------------------------
+                                       -1.0794   slack (VIOLATED)
+
+
+Startpoint: ext_irq (input port clocked by clk)
+Endpoint: u_core (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                             10.0000   10.0000 v input external delay
+     1    0.0029    0.0189    0.0091   10.0091 v ext_irq (in)
+     1    0.0029    0.1067    1.0488   11.0579 v hold570/X (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0263    0.3630    0.6722   11.7301 v input1/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                    0.3630    0.0020   11.7322 v u_core/ext_irq (microwatt_top)
+                                       11.7322   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     4    0.2775    1.9671    1.4899    1.4899 ^ clk (in)
+     2    0.1515    0.2780    0.9901    2.4800 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+     1    0.0930    0.2613    0.5129    2.9929 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+     1    0.6259    1.5756    0.9085    3.9014 ^ clkbuf_1_0_1_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    2.0221    0.7096    4.6110 ^ u_core/clk (microwatt_top)
+                              0.2500    4.8610   clock uncertainty
+                              0.0000    4.8610   clock reconvergence pessimism
+                              7.8077   12.6687   library hold time
+                                       12.6687   data required time
+-------------------------------------------------------------------------------------
+                                       12.6687   data required time
+                                      -11.7322   data arrival time
+-------------------------------------------------------------------------------------
+                                       -0.9365   slack (VIOLATED)
+
+

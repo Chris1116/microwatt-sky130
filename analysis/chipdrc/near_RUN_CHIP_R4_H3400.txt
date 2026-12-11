@@ -1,0 +1,17 @@
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+[WARNING ORD-0039] .openroad ignored with -python
+Traceback (most recent call last):
+  File "~/ecen689ASIC/explore/chipdrc/near.py", line 16, in <module>
+    t = inst.getTransform(); r = odb.Rect(g.xMin(), g.yMin(), g.xMax(), g.yMax()); t.apply(r)
+                                                                                   ~~~~~~~^^^
+  File "odb_py.py", line 12949, in apply
+TypeError: Wrong number or type of arguments for overloaded function 'dbTransform_apply'.
+  Possible C/C++ prototypes are:
+    odb::dbTransform::apply(odb::Point &) const
+    odb::dbTransform::apply(odb::Point3D &) const
+    odb::dbTransform::apply(odb::Rect &) const
+    odb::dbTransform::apply(odb::Cuboid &) const
+    odb::dbTransform::apply(odb::Polygon &) const
+
+swig/python detected a memory leak of type 'odb::Rect *', no destructor found.
